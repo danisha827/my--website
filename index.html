@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECE Career Guide</title>
+    <link rel="icon" href="eceimg.gif"
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066ff;
+            --secondary: #00d9ff;
+            --accent: #ff4d6d;
+            --dark: #0a0e27;
+            --light: #f8f9fa;
+            --card: #ffffff;
+            --border: #e0e4ff;
+            --text-primary: #1a1f3a;
+            --text-secondary: #6b7280;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8ecff 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a2456 100%);
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.4);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+            margin-bottom: -1rem;
+            padding-bottom: 1.8rem;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.15);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .job-type-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .badge-private {
+            background: rgba(0, 102, 255, 0.1);
+            color: var(--primary);
+        }
+
+        .badge-govt {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .badge-higher {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .company-list {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .company-tag {
+            display: inline-block;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 0.5rem;
+            margin-bottom: 0.3rem;
+            margin-right: 0.5rem;
+        }
+
+        .skills-section {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .skill-category {
+            margin-bottom: 2rem;
+        }
+
+        .skill-category h4 {
+            color: var(--primary);
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 217, 255, 0.1));
+            color: var(--primary);
+            padding: 0.7rem 1.1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(0, 102, 255, 0.2);
+        }
+
+        .implementation-guide {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.05), rgba(0, 217, 255, 0.05));
+            border-left: 4px solid var(--primary);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .implementation-guide h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .implementation-steps {
+            list-style: none;
+            padding: 0;
+        }
+
+        .implementation-steps li {
+            padding: 0.8rem 0;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .implementation-steps li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.7rem;
+        }
+
+        .implementation-steps li:nth-child(1)::before {
+            content: '1';
+        }
+        .implementation-steps li:nth-child(2)::before {
+            content: '2';
+        }
+        .implementation-steps li:nth-child(3)::before {
+            content: '3';
+        }
+        .implementation-steps li:nth-child(4)::before {
+            content: '4';
+        }
+        .implementation-steps li:nth-child(5)::before {
+            content: '5';
+        }
+        .implementation-steps li:nth-child(6)::before {
+            content: '6';
+        }
+
+        .job-application {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid var(--border);
+        }
+
+        .job-application h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .application-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .application-table th,
+        .application-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        .application-table th {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 217, 255, 0.1));
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .application-table tr:hover {
+            background: rgba(0, 102, 255, 0.05);
+        }
+
+        .platform-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .platform-link:hover {
+            text-decoration: underline;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .resource-card {
+            background: var(--card);
+            padding: 1.8rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.15);
+        }
+
+        .resource-card h5 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        .resource-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .resource-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .roadmap {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid var(--border);
+        }
+
+        .roadmap h4 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 1rem 0 1rem 2rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .timeline-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: -1.94rem;
+            top: 12px;
+            width: 2px;
+            height: calc(100% + 1rem);
+            background: linear-gradient(180deg, var(--primary), transparent);
+        }
+
+        .timeline-item strong {
+            color: var(--dark);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-item span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .application-table {
+                font-size: 0.85rem;
+            }
+
+            .application-table th,
+            .application-table td {
+                padding: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🎯 ECE Career Guide</div>
+            <ul class="nav-links">
+                <li><a href="#pathways">Pathways</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero container">
+            <h1>ECE Career Roadmap for Tier 3 Students</h1>
+            <p>From struggling college to landing dream jobs. Learn what to study, where to study, how to implement, and exactly where to apply.</p>
+        </section>
+
+        <section class="container" id="pathways" style="padding: 4rem 0;">
+            <h2 class="section-title">Career Pathways</h2>
+            <p class="section-subtitle">Three main paths: Private Sector | Government Jobs | Higher Studies</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'private')">💼 Private Sector Jobs</button>
+                <button class="tab-btn" onclick="switchTab(event, 'govt')">🏛️ Government Jobs</button>
+                <button class="tab-btn" onclick="switchTab(event, 'higher')">📚 Higher Studies</button>
+            </div>
+
+            <!-- PRIVATE SECTOR -->
+            <div id="private" class="tab-content active">
+                <div class="cards-grid">
+                    <div class="card">
+                        <span class="job-type-badge badge-private">PRIVATE SECTOR</span>
+                        <h3><span class="card-icon">🔌</span>Embedded Systems & IoT</h3>
+                        <p>Build firmware, microcontroller programs, smart device applications, and IoT ecosystems.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 0.8rem;">🚀 🏢 Companies (A-Z):</div>
+                        <div class="company-list">
+                            <span class="company-tag">Startups:</span> Navi, Razorpay, OLA Electric, DroneSense, Robots.lk<br>
+                            <span class="company-tag">Mid-size:</span> Jio, Qualcomm India, Intel Bangalore, TCS IoT<br>
+                            <span class="company-tag">Enterprise:</span> Infosys, Wipro, Capgemini, Accenture
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-private">PRIVATE SECTOR</span>
+                        <h3><span class="card-icon">📡</span>VLSI & Semiconductor Design</h3>
+                        <p>Design circuits, FPGA programming, PCB design, ASIC implementation, and chip architecture.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 0.8rem;">🚀 🏢 Companies (A-Z):</div>
+                        <div class="company-list">
+                            <span class="company-tag">Startups:</span> Skywater Tech, Efabless, Chip Design Hub<br>
+                            <span class="company-tag">Mid-size:</span> Cadence India, Synopsys India, Mentor Graphics<br>
+                            <span class="company-tag">Enterprise:</span> Qualcomm, Intel, AMD, Texas Instruments
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-private">PRIVATE SECTOR</span>
+                        <h3><span class="card-icon">🌐</span>Telecom & 5G</h3>
+                        <p>Work on communication protocols, network architecture, signal processing, and 5G infrastructure.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 0.8rem;">🚀 🏢 Companies (A-Z):</div>
+                        <div class="company-list">
+                            <span class="company-tag">Startups:</span> Radcom, Altiostar, D2K Technologies<br>
+                            <span class="company-tag">Mid-size:</span> Jio, Airtel, Vodafone, Tata Communications<br>
+                            <span class="company-tag">Enterprise:</span> Nokia, Ericsson, Samsung Networks
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-private">PRIVATE SECTOR</span>
+                        <h3><span class="card-icon">⚡</span>Power Electronics & Energy</h3>
+                        <p>Design power systems, renewable energy solutions, EV charging systems, and smart grids.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 0.8rem;">🚀 🏢 Companies (A-Z):</div>
+                        <div class="company-list">
+                            <span class="company-tag">Startups:</span> Ather Energy, SunCulture, Oorja, Greenox<br>
+                            <span class="company-tag">Mid-size:</span> Luminous Power Tech, Exicom, V-Guard<br>
+                            <span class="company-tag">Enterprise:</span> Siemens, ABB, GE Power, Schneider Electric
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-private">PRIVATE SECTOR</span>
+                        <h3><span class="card-icon">🤖</span>Robotics & Automation</h3>
+                        <p>Develop robotic systems, control algorithms, industrial automation, and autonomous systems.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 0.8rem;">🚀 🏢 Companies (A-Z):</div>
+                        <div class="company-list">
+                            <span class="company-tag">Startups:</span> Arpit Robotics, Addverb, Qolo Robotics<br>
+                            <span class="company-tag">Mid-size:</span> ABB India, Universal Robots, Stäubli<br>
+                            <span class="company-tag">Enterprise:</span> KUKA, Fanuc India, Tesla Bangalore
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-private">PRIVATE SECTOR</span>
+                        <h3><span class="card-icon">🛰️</span>Aerospace & Defense</h3>
+                        <p>Work on satellite systems, avionics, navigation systems, and defense electronics.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 0.8rem;">🚀 🏢 Companies (A-Z):</div>
+                        <div class="company-list">
+                            <span class="company-tag">Startups:</span> Bellatrix Aerospace, Agnikul Cosmos, Sattva Labs<br>
+                            <span class="company-tag">Mid-size:</span> NAL (National Aerospace Labs), CSIR Labs<br>
+                            <span class="company-tag">Enterprise:</span> HAL, DRDO, Boeing, Airbus
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills for Private Sector -->
+                <div class="skills-section">
+                    <h4 style="margin-bottom: 2rem; font-size: 1.3rem;">🎯 Essential Skills for Private Sector Jobs</h4>
+                    
+                    <div class="skill-category">
+                        <h4>🔹 Core Programming Languages</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">C Programming (MUST)</span>
+                            <span class="skill-tag">C++</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Embedded C</span>
+                            <span class="skill-tag">Assembly Language</span>
+                            <span class="skill-tag">Java/JavaScript</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🔹 Hardware & Microcontroller Skills</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Arduino Programming</span>
+                            <span class="skill-tag">STM32 Microcontrollers</span>
+                            <span class="skill-tag">Raspberry Pi</span>
+                            <span class="skill-tag">PIC Microcontrollers</span>
+                            <span class="skill-tag">Oscilloscope & Multimeter Usage</span>
+                            <span class="skill-tag">PCB Design & Soldering</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🔹 VLSI & Digital Design Tools</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Verilog/VHDL</span>
+                            <span class="skill-tag">FPGA (Xilinx/Altera)</span>
+                            <span class="skill-tag">Cadence EDA Tools</span>
+                            <span class="skill-tag">LTspice/Proteus Simulation</span>
+                            <span class="skill-tag">Quartus Design Suite</span>
+                            <span class="skill-tag">ModelSim</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🔹 Communication & Protocol Knowledge</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">UART/Serial Communication</span>
+                            <span class="skill-tag">SPI & I2C Protocols</span>
+                            <span class="skill-tag">CAN Bus</span>
+                            <span class="skill-tag">Wireless Protocols (WiFi/Bluetooth)</span>
+                            <span class="skill-tag">MQTT/CoAP</span>
+                            <span class="skill-tag">Signal Processing Basics</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🔹 Software & Development Tools</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git & GitHub</span>
+                            <span class="skill-tag">MATLAB/Simulink</span>
+                            <span class="skill-tag">Linux Operating System</span>
+                            <span class="skill-tag">Debugging & Testing</span>
+                            <span class="skill-tag">Docker Basics</span>
+                            <span class="skill-tag">VS Code & IDEs</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🔹 Professional & Soft Skills</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Technical Documentation</span>
+                            <span class="skill-tag">Problem Solving</span>
+                            <span class="skill-tag">Team Collaboration</span>
+                            <span class="skill-tag">Communication Skills</span>
+                            <span class="skill-tag">Time Management</span>
+                            <span class="skill-tag">Interview Preparation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Implementation Guide -->
+                <div class="implementation-guide">
+                    <h4>⚙️ How to Implement & Learn These Skills</h4>
+                    <ul class="implementation-steps">
+                        <li><strong>Start with C Programming</strong> - Build small programs, understand memory management, data structures. Use CodeChef/HackerRank (3 months)</li>
+                        <li><strong>Learn Microcontroller Basics</strong> - Buy Arduino Uno (₹400-500), follow tutorials on YouTube (Andreas Spiess, GreatScott). Build 5-10 small projects (2-3 months)</li>
+                        <li><strong>Choose Your Domain</strong> - IoT, VLSI, Telecom, etc. based on interest. Find a mentor in that domain (online or local)</li>
+                        <li><strong>Project-Based Learning</strong> - Build real projects: Smart home system, Weather station, Traffic controller. Document everything on GitHub</li>
+                        <li><strong>Learn Industry Tools</strong> - MATLAB, FPGA tools, EDA tools. Start with free trials/student licenses from official websites</li>
+                        <li><strong>Contribute to Open Source</strong> - Find embedded/IoT projects on GitHub. Make contributions, get real-world experience. Build your portfolio</li>
+                    </ul>
+                </div>
+
+                <!-- Job Application Guide -->
+                <div class="job-application">
+                    <h4>📋 Where to Apply & How (A-Z Platform Guide)</h4>
+                    <table class="application-table">
+                        <thead>
+                            <tr>
+                                <th>Platform</th>
+                                <th>Best For</th>
+                                <th>How to Access</th>
+                                <th>Pro Tips</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><a class="platform-link" href="https://www.linkedin.com" target="_blank">LinkedIn</a></td>
+                                <td>All companies (Startups to Enterprise)</td>
+                                <td>Create profile, follow companies, apply to jobs</td>
+                                <td>Add projects, get endorsements, engage with content</td>
+                            </tr>
+                            <tr>
+                                <td><a class="platform-link" href="https://www.naukri.com" target="_blank">Naukri.com</a></td>
+                                <td>Indian companies, IT consulting</td>
+                                <td>Free registration, upload resume, apply directly</td>
+                                <td>Update profile weekly, check daily new openings</td>
+                            </tr>
+                            <tr>
+                                <td><a class="platform-link" href="https://www.monsterindia.com" target="_blank">Monster.com</a></td>
+                                <td>Large companies & startups</td>
+                                <td>Create account, search by location/domain</td>
+                                <td>Set up job alerts for your specific roles</td>
+                            </tr>
+                            <tr>
+                                <td><a class="platform-link" href="https://www.indeed.com" target="_blank">Indeed</a></td>
+                                <td>Global + Indian companies</td>
+                                <td>Free to apply, international opportunities</td>
+                                <td>Better for startups and mid-size companies</td>
+                            </tr>
+                            <tr>
+                                <td><a class="platform-link" href="https://www.angellist.com" target="_blank">AngelList</a></td>
+                                <td>Tech startups (BEST)</td>
+                                <td>Find startup jobs, apply to multiple at once</td>
+                                <td>Most startup job opportunities, equity options</td>
+                            </tr>
+                            <tr>
+                                <td><a class="platform-link" href="https://www.internshala.com" target="_blank">Internshala</a></td>
+                                <td>Internships for students</td>
+                                <td>Best for gaining experience before final year</td>
+                                <td>Do 2-3 internships, build portfolio for placements</td>
+                            </tr>
+                            <tr>
+                                <td><a class="platform-link" href="https://www.hackerrank.com" target="_blank">HackerRank Jobs</a></td>
+                                <td>Coding-focused companies</td>
+                                <td>Link HackerRank profile with job portal</td>
+                                <td>Good for embedded systems & VLSI companies</td>
+                            </tr>
+                            <tr>
+                                <td><a class="platform-link" href="https://github.com" target="_blank">GitHub</a></td>
+                                <td>Portfolio (Not a job board, but CRITICAL)</td>
+                                <td>Host all your projects here with README</td>
+                                <td>Recruiters actively search GitHub profiles</td>
+                            </tr>
+                            <tr>
+                                <td><a class="platform-link" href="https://www.careers.qualcomm.com" target="_blank">Company Websites</a></td>
+                                <td>Direct applications to company</td>
+                                <td>Visit careers page of target companies</td>
+                                <td>Sometimes have better opportunities than job boards</td>
+                            </tr>
+                            <tr>
+                                <td><a class="platform-link" href="https://www.glassdoor.com" target="_blank">Glassdoor</a></td>
+                                <td>Company reviews & salaries</td>
+                                <td>Research company before applying</td>
+                                <td>Check interview questions, company culture</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- GOVERNMENT JOBS -->
+            <div id="govt" class="tab-content">
+                <div class="cards-grid">
+                    <div class="card">
+                        <span class="job-type-badge badge-govt">GOVERNMENT</span>
+                        <h3><span class="card-icon">🛰️</span>ISRO (Space Research)</h3>
+                        <p>Design spacecraft systems, satellite electronics, signal processing, and space missions.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--success); margin-bottom: 0.8rem;">📋 Entry Path:</div>
+                        <div class="company-list">
+                            GATE Exam (Score needed: 50+ percentile) → Scientist/Engineer interview → Selection. Specialized in: Satellite systems, Communication, Control systems
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-govt">GOVERNMENT</span>
+                        <h3><span class="card-icon">🛡️</span>DRDO (Defence Research)</h3>
+                        <p>Work on defense electronics, weapons systems, radar systems, and classified projects.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--success); margin-bottom: 0.8rem;">📋 Entry Path:</div>
+                        <div class="company-list">
+                            GATE + Interview → Scientist position. Lab locations across India. Security clearance required. Focus on: Electronics, Signal processing, Control
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-govt">GOVERNMENT</span>
+                        <h3><span class="card-icon">⚡</span>NTPC / Power Companies</h3>
+                        <p>Power generation, transmission, distribution, and grid management operations.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--success); margin-bottom: 0.8rem;">📋 Entry Path:</div>
+                        <div class="company-list">
+                            NTPC Graduate Trainee Exam → Technical interview → On-campus posting. Expertise in: Power systems, Control, Electrical machines
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-govt">GOVERNMENT</span>
+                        <h3><span class="card-icon">🚂</span>Indian Railways (RRB)</h3>
+                        <p>Railway signaling, communications, maintenance, and electronics systems.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--success); margin-bottom: 0.8rem;">📋 Entry Path:</div>
+                        <div class="company-list">
+                            RRB JE/SE Exam → Technical + aptitude rounds → Field posting. For Tier 3 students: Good option with predictable career growth
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-govt">GOVERNMENT</span>
+                        <h3><span class="card-icon">🛫</span>HAL (Hindustan Aeronautics)</h3>
+                        <p>Aircraft avionics, electronics, production, and aerospace technology.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--success); margin-bottom: 0.8rem;">📋 Entry Path:</div>
+                        <div class="company-list">
+                            HAL Management Trainee Exam → Technical interview → Bangalore/Nashik posting. Major project opportunities in aerospace
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-govt">GOVERNMENT</span>
+                        <h3><span class="card-icon">🏭</span>BHEL / Public Sector Units</h3>
+                        <p>Power plant design, thermal systems, industrial electronics, and manufacturing.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--success); margin-bottom: 0.8rem;">📋 Entry Path:</div>
+                        <div class="company-list">
+                            Graduate Trainee Recruitment → Exam + Interview → Various plants across India. Stable career, pension benefits, job security
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills for Govt -->
+                <div class="skills-section">
+                    <h4 style="margin-bottom: 2rem; font-size: 1.3rem;">📚 Skills Needed for Government Job Exams</h4>
+                    
+                    <div class="skill-category">
+                        <h4>🔹 Core Subjects (GATE Syllabus)</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Network Analysis & Synthesis</span>
+                            <span class="skill-tag">Circuit Theory</span>
+                            <span class="skill-tag">Electromagnetics</span>
+                            <span class="skill-tag">Signals & Systems</span>
+                            <span class="skill-tag">Control Systems</span>
+                            <span class="skill-tag">Digital Electronics</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🔹 Advanced Topics</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Communication Systems</span>
+                            <span class="skill-tag">Microprocessors & Microcontrollers</span>
+                            <span class="skill-tag">Power Electronics</span>
+                            <span class="skill-tag">Power Systems</span>
+                            <span class="skill-tag">Analog & Digital Circuits</span>
+                            <span class="skill-tag">Electromagnetics in Applications</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🔹 Aptitude & Reasoning</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Numerical Ability</span>
+                            <span class="skill-tag">Logical Reasoning</span>
+                            <span class="skill-tag">Verbal Ability</span>
+                            <span class="skill-tag">Data Interpretation</span>
+                            <span class="skill-tag">Problem Solving</span>
+                            <span class="skill-tag">Time Management</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🔹 Interview Preparation</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Technical Depth in Domain</span>
+                            <span class="skill-tag">Project Explanation</span>
+                            <span class="skill-tag">Current Awareness</span>
+                            <span class="skill-tag">Personality Development</span>
+                            <span class="skill-tag">Communication in English</span>
+                            <span class="skill-tag">Quick Thinking</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Implementation for Govt -->
+                <div class="implementation-guide">
+                    <h4>🎯 How to Prepare for Government Job Exams</h4>
+                    <ul class="implementation-steps">
+                        <li><strong>Start Early (Preferably 2nd Year)</strong> - Cover GATE syllabus systematically. Don't wait for final year. Make a study schedule</li>
+                        <li><strong>Master Fundamentals First</strong> - Focus on Circuit Theory, Network Analysis, Digital Electronics. Build strong conceptual foundation (4-5 months)</li>
+                        <li><strong>Use NPTEL & Free Resources</strong> - Watch IIT professors teach on NPTEL (free). Solve problems from standard textbooks</li>
+                        <li><strong>Practice Previous Year Papers</strong> - Solve last 20 years GATE papers. Understand question patterns, time management</li>
+                        <li><strong>Take Online Mock Tests</strong> - Join TestBook, GradeUp. Take weekly full-length tests. Analyze weaknesses</li>
+                        <li><strong>Interview Preparation</strong> - Once qualified, prepare technical depth, project knowledge, current affairs. Mock interviews with seniors</li>
+                    </ul>
+                </div>
+
+                <!-- Application for Govt -->
+                <div class="job-application">
+                    <h4>📋 Government Job Application Process (A-Z)</h4>
+                    <table class="application-table">
+                        <thead>
+                            <tr>
+                                <th>Organization</th>
+                                <th>Exam Name</th>
+                                <th>Website</th>
+                                <th>Timeline</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>ISRO</strong></td>
+                                <td>ISRO Scientist/Engineer Exam</td>
+                                <td><a class="platform-link" href="https://www.isro.gov.in" target="_blank">isro.gov.in</a></td>
+                                <td>Usually June-Aug. Check official site for updates</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DRDO</strong></td>
+                                <td>DRDO Scientist Exam</td>
+                                <td><a class="platform-link" href="https://www.drdo.gov.in" target="_blank">drdo.gov.in</a></td>
+                                <td>Varies by year. Check recruitment notifications</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NTPC</strong></td>
+                                <td>NTPC Graduate Trainee</td>
+                                <td><a class="platform-link" href="https://www.ntpccareers.net" target="_blank">ntpccareers.net</a></td>
+                                <td>Sep-Nov. Online exam application through portal</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RRB</strong></td>
+                                <td>RRB JE/SE Exam</td>
+                                <td><a class="platform-link" href="https://www.rrbcdg.gov.in" target="_blank">rrbcdg.gov.in</a></td>
+                                <td>Jan-Mar. State-wise recruitment conducted</td>
+                            </tr>
+                            <tr>
+                                <td><strong>HAL</strong></td>
+                                <td>HAL Management Trainee</td>
+                                <td><a class="platform-link" href="https://www.hal-india.com" target="_blank">hal-india.com</a></td>
+                                <td>Periodic (Check careers page). Limited vacancies</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BHEL</strong></td>
+                                <td>BHEL Graduate Trainee</td>
+                                <td><a class="platform-link" href="https://www.bhelcareers.in" target="_blank">bhelcareers.in</a></td>
+                                <td>Varies. Sometimes no openings for ECE</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- HIGHER STUDIES -->
+            <div id="higher" class="tab-content">
+                <div class="cards-grid">
+                    <div class="card">
+                        <span class="job-type-badge badge-higher">HIGHER STUDIES</span>
+                        <h3><span class="card-icon">🎓</span>M.Tech in India (IIT/NIT)</h3>
+                        <p>2-year advanced degree in specialized ECE domains from top institutions.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--warning); margin-bottom: 0.8rem;">📋 Entry Path:</div>
+                        <div class="company-list">
+                            GATE Exam (65+ percentile) → Apply to IITs/NITs/BITS → Counseling → Admission. Best for Tier 3 students to bridge skill gap
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-higher">HIGHER STUDIES</span>
+                        <h3><span class="card-icon">🌍</span>MS/PhD Abroad (US/Europe)</h3>
+                        <p>Study at top universities like MIT, Stanford, TU Delft with funding/scholarships.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--warning); margin-bottom: 0.8rem;">📋 Entry Path:</div>
+                        <div class="company-list">
+                            GRE + TOEFL → Apply to universities → Get admits → Visa → Join. Average cost covered by TA/RA assistantships
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-higher">HIGHER STUDIES</span>
+                        <h3><span class="card-icon">🔬</span>PhD in India (Research)</h3>
+                        <p>3-5 year research degree in specialized ECE areas at top institutions.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--warning); margin-bottom: 0.8rem;">📋 Entry Path:</div>
+                        <div class="company-list">
+                            GATE/Research interview → Direct admission → Monthly stipend. Build publications, research skills. Path to academia/research labs
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-higher">HIGHER STUDIES</span>
+                        <h3><span class="card-icon">💼</span>MBA Tech / Management</h3>
+                        <p>Technical MBA for transition to management roles and product teams.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--warning); margin-bottom: 0.8rem;">📋 Entry Path:</div>
+                        <div class="company-list">
+                            CAT/XAT exam → IIM admission (very competitive) OR BITS/ISB → Job opportunities in Product Management, Consulting
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-higher">HIGHER STUDIES</span>
+                        <h3><span class="card-icon">📜</span>Industry Certifications</h3>
+                        <p>Specialized certifications in FPGA, Embedded Systems, IC design from industry leaders.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--warning); margin-bottom: 0.8rem;">📋 Entry Path:</div>
+                        <div class="company-list">
+                            Xilinx, Intel, Qualcomm certifications → 6 months - 1 year → Industry recognized credentials. Sometimes leads directly to jobs
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="job-type-badge badge-higher">HIGHER STUDIES</span>
+                        <h3><span class="card-icon">🏫</span>Online & Distance M.Tech</h3>
+                        <p>Study while working through online M.Tech programs from reputed universities.</p>
+                        <div style="margin-top: 1rem; font-weight: 600; color: var(--warning); margin-bottom: 0.8rem;">📋 Entry Path:</div>
+                        <div class="company-list">
+                            BITS Online, IGNOU, Manipal Online → 2-3 years → Work-study balance. Affordable option for Tier 3 students
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-section">
+                    <h4 style="margin-bottom: 2rem; font-size: 1.3rem;">🎓 Skills for Higher Studies Success</h4>
+                    
+                    <div class="skill-category">
+                        <h4>🔹 GATE Preparation</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Strong fundamentals in all ECE subjects</span>
+                            <span class="skill-tag">Problem-solving ability</span>
+                            <span class="skill-tag">Time management in exams</span>
+                            <span class="skill-tag">Numerical & analytical skills</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🔹 International Applications (GRE/TOEFL)</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">GRE - Quantitative & Verbal reasoning</span>
+                            <span class="skill-tag">TOEFL - English proficiency</span>
+                            <span class="skill-tag">Statement of Purpose writing</span>
+                            <span class="skill-tag">Research motivation & clarity</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🔹 Research & Writing</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Literature review skills</span>
+                            <span class="skill-tag">Research paper writing</span>
+                            <span class="skill-tag">Technical documentation</span>
+                            <span class="skill-tag">Thesis writing & presentation</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>🔹 Technical Depth</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Advanced MATLAB/Python</span>
+                            <span class="skill-tag">VLSI/Embedded/Telecom specialization</span>
+                            <span class="skill-tag">Project implementation skills</span>
+                            <span class="skill-tag">Publications & conferences</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="implementation-guide">
+                    <h4>🎯 Steps to Get Into Higher Studies</h4>
+                    <ul class="implementation-steps">
+                        <li><strong>Decide Early</strong> - By end of 2nd year, decide: M.Tech India / PhD / MS Abroad. Each path has different preparation timeline</li>
+                        <li><strong>Maintain CGPA</strong> - Keep 7+ CGPA if possible (needed for good universities). Some scholarships require this</li>
+                        <li><strong>Do Research Projects</strong> - In final year, do thesis projects. Publish papers if possible. Build research portfolio</li>
+                        <li><strong>Take Entrance Exams Early</strong> - GATE in 3rd/4th year. GRE 1 year before applications. Don't delay</li>
+                        <li><strong>Build Strong Applications</strong> - For international: Excellent GRE/TOEFL, SOP, recommendation letters. Apply to multiple universities</li>
+                        <li><strong>Explore Funding Options</strong> - Scholarships, TA/RA assistantships, government scholarships. Research funding sources early</li>
+                    </ul>
+                </div>
+
+                <div class="job-application">
+                    <h4>📋 Higher Studies Application Process (A-Z)</h4>
+                    <table class="application-table">
+                        <thead>
+                            <tr>
+                                <th>Pathway</th>
+                                <th>Key Exam/Portal</th>
+                                <th>Website</th>
+                                <th>Key Dates</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>GATE</strong> (for M.Tech)</td>
+                                <td>GATE Exam (Online)</td>
+                                <td><a class="platform-link" href="https://www.gate.iitm.ac.in" target="_blank">gate.iitm.ac.in</a></td>
+                                <td>Registration: Sep-Oct, Exam: Jan-Feb</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IIT M.Tech</strong></td>
+                                <td>GATE Counseling (CCMT)</td>
+                                <td><a class="platform-link" href="https://www.ccmt.nta.ac.in" target="_blank">ccmt.nta.ac.in</a></td>
+                                <td>After GATE results (Mar-Apr)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NIT M.Tech</strong></td>
+                                <td>GATE Counseling (OJEE/State)</td>
+                                <td>Varies by state (Check CCMT)</td>
+                                <td>Parallel with GATE counseling</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BITS Online M.Tech</strong></td>
+                                <td>Direct admission (GATE score or merit)</td>
+                                <td><a class="platform-link" href="https://www.bitspilani.ac.in" target="_blank">bitspilani.ac.in</a></td>
+                                <td>Open enrollment, Apply anytime</td>
+                            </tr>
+                            <tr>
+                                <td><strong>USA Universities</strong></td>
+                                <td>GRE + TOEFL</td>
+                                <td><a class="platform-link" href="https://www.ets.org" target="_blank">ets.org</a></td>
+                                <td>GRE: Anytime (plan for Aug-Sep). Apply: Oct-Dec</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Europe Universities</strong></td>
+                                <td>Specific to each university</td>
+                                <td><a class="platform-link" href="https://www.mastersportal.com" target="_blank">mastersportal.com</a></td>
+                                <td>Deadlines: Jan-Mar (for Sep intake)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- UNIVERSAL RESOURCES SECTION -->
+        <section id="resources" style="padding: 4rem 0; background: linear-gradient(135deg, rgba(0, 102, 255, 0.05), rgba(0, 217, 255, 0.05)); border-radius: 20px; margin: 4rem 0;">
+            <div class="container">
+                <h2 class="section-title">📚 Free Learning Resources (For All Paths)</h2>
+                <p class="section-subtitle">Everything you need to learn - no money required</p>
+
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <h5>🎥 YouTube Channels (Best)</h5>
+                        <p><strong>All Concepts:</strong> Neso Academy, Gate Smashers, Andreas Spiess (IoT)</p>
+                        <p><strong>Embedded Systems:</strong> The Construct, PLC Tutor</p>
+                        <p><strong>VLSI/Digital:</strong> Udacity, Digital Design courses</p>
+                        <a href="https://www.youtube.com" class="resource-link" target="_blank">Start Learning →</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <h5>💻 Online Courses (Free/Paid)</h5>
+                        <p><strong>Coursera:</strong> Audit free (no certificate). MIT, IIT courses</p>
+                        <p><strong>edX:</strong> Free MIT & UC Berkeley electronics courses</p>
+                        <p><strong>NPTEL (IIT):</strong> 100% free video lectures from IIT faculty</p>
+                        <a href="https://nptel.ac.in" class="resource-link" target="_blank">Access NPTEL →</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <h5>🔧 Hands-On Simulation Tools</h5>
+                        <p><strong>Tinkercad:</strong> Arduino simulation (Free, online)</p>
+                        <p><strong>EasyEDA:</strong> Circuit design & PCB layout (Free)</p>
+                        <p><strong>Proteus:</strong> Microcontroller simulation (Free trial)</p>
+                        <a href="https://www.tinkercad.com" class="resource-link" target="_blank">Start Building →</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <h5>📖 Books & Study Material</h5>
+                        <p><strong>Standard Textbooks:</strong> Boylestad (Analog), Schoff (Digital), Oppenheim (Signals)</p>
+                        <p><strong>Free PDFs:</strong> Search GitHub for "GATE notes", "ECE notes" (Legal free alternatives)</p>
+                        <p><strong>OpenStax:</strong> Free peer-reviewed engineering books</p>
+                        <a href="https://www.github.com" class="resource-link" target="_blank">Find Notes →</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <h5>💡 Project Ideas (Build Portfolio)</h5>
+                        <p><strong>Weather Station:</strong> Arduino + sensors + WiFi</p>
+                        <p><strong>Home Automation:</strong> IoT-based smart home control</p>
+                        <p><strong>Traffic System:</strong> Smart traffic light controller</p>
+                        <a href="https://www.instructables.com" class="resource-link" target="_blank">Browse Projects →</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <h5>🎓 Coding Practice</h5>
+                        <p><strong>HackerRank:</strong> Free coding challenges (C, C++, Python)</p>
+                        <p><strong>LeetCode:</strong> Free tier + paid for advanced</p>
+                        <p><strong>CodeChef:</strong> Free programming contests</p>
+                        <a href="https://www.hackerrank.com" class="resource-link" target="_blank">Start Coding →</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <h5>💬 Communities & Forums</h5>
+                        <p><strong>Stack Overflow:</strong> Q&A for any programming problem</p>
+                        <p><strong>Reddit:</strong> r/embedded, r/FPGA, r/GATE communities</p>
+                        <p><strong>Discord/Slack:</strong> Join ECE student communities</p>
+                        <a href="https://stackoverflow.com" class="resource-link" target="_blank">Join Now →</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <h5>🌐 Interview Preparation</h5>
+                        <p><strong>Geeks for Geeks:</strong> Interview questions & solutions</p>
+                        <p><strong>InterviewBit:</strong> Coding interview prep</p>
+                        <p><strong>YouTube:</strong> Company interview experiences</p>
+                        <a href="https://www.geeksforgeeks.org" class="resource-link" target="_blank">Prepare Now →</a>
+                    </div>
+
+                    <div class="resource-card">
+                        <h5>📱 Mobile Learning Apps</h5>
+                        <p><strong>Byju's:</strong> Free initial content</p>
+                        <p><strong>Unacademy:</strong> Free & premium courses</p>
+                        <p><strong>TestBook App:</strong> Free mock tests & notes</p>
+                        <a href="#" class="resource-link">Download Apps →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Universal Skills for All Paths -->
+        <section class="container" style="padding: 4rem 0;">
+            <h2 class="section-title">⭐ Universal Skills (Important for ALL Paths)</h2>
+            <p class="section-subtitle">These skills matter whether you're applying to startups, government jobs, or higher studies</p>
+
+            <div class="skills-section">
+                <div class="skill-category">
+                    <h4>🔹 Programming (Foundation)</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C Programming (MUST LEARN FIRST)</span>
+                        <span class="skill-tag">C++ for better understanding</span>
+                        <span class="skill-tag">Python for automation</span>
+                        <span class="skill-tag">Data Structures & Algorithms</span>
+                        <span class="skill-tag">Problem Solving Approach</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>🔹 Core Engineering Subjects</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Digital Electronics</span>
+                        <span class="skill-tag">Circuit Analysis & Synthesis</span>
+                        <span class="skill-tag">Analog Electronics</span>
+                        <span class="skill-tag">Signals & Systems</span>
+                        <span class="skill-tag">Electromagnetics Fundamentals</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>🔹 Development Tools & Platforms</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git & GitHub (Portfolio essential)</span>
+                        <span class="skill-tag">VS Code IDE</span>
+                        <span class="skill-tag">Linux OS Basics</span>
+                        <span class="skill-tag">MATLAB/Simulink</span>
+                        <span class="skill-tag">Hardware Debugging</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>🔹 Soft Skills (Critical for Success)</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Technical Communication</span>
+                        <span class="skill-tag">Resume Writing</span>
+                        <span class="skill-tag">Interview Confidence</span>
+                        <span class="skill-tag">Project Documentation</span>
+                        <span class="skill-tag">Problem-Solving Mindset</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>📌 For Tier 3 Students</h4>
+                    <p>This guide is designed specifically for students from tier 3 colleges. You have the ability to compete with tier 1 graduates by being smarter about what you learn and how you learn it.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>🎯 Quick Links</h4>
+                    <ul>
+                        <li><a href="#pathways">Career Pathways</a></li>
+                        <li><a href="#skills">Skills & Implementation</a></li>
+                        <li><a href="#resources">Free Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>💡 Remember</h4>
+                    <ul>
+                        <li>Build projects, don't just study theory</li>
+                        <li>Keep GitHub updated with quality projects</li>
+                        <li>Network with industry people on LinkedIn</li>
+                        <li>Start early, be consistent, never give up</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ECE Career Guide for Tier 3 Students. All resources linked are freely accessible. Built by community, for community. Keep Learning! 🚀</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(event, tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.card, .resource-card, .skills-section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s, transform 0.5s';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
